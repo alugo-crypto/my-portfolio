@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Project Planner | Angie Lugo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f7f2;
+      color: #25332b;
+      font: 1rem/1.5 Arial, sans-serif;
+    }
+
+    header {
+      background: #173e2e;
+      color: #fff;
+      padding: 2.75rem max(1.25rem, calc((100% - 980px) / 2));
+    }
+
+    h1, h2, p {
+      margin: 0;
+    }
+
+    header p {
+      color: #dce9df;
+      margin-bottom: .35rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+    }
+
+    main {
+      width: min(980px, calc(100% - 2.5rem));
+      margin: 1.5rem auto 3rem;
+      display: grid;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (min-width: 750px) {
+      main {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #intro {
+        grid-column: 1 / -1;
+      }
+    }
+
+    section {
+      background: #fff;
+      border: 1px solid #d6e1d7;
+      border-radius: .75rem;
+      padding: 1.25rem;
+    }
+
+    h2 {
+      color: #173e2e;
+      font-size: 1.25rem;
+      margin-bottom: .65rem;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid #21523b;
+      border-radius: .4rem;
+      padding: .5rem .85rem;
+      color: #fff;
+      background: #21523b;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #173e2e;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2b7061;
+      outline-offset: 3px;
+    }
+
+    #details-button {
+      margin-top: .75rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: .35rem;
+      font-weight: bold;
+    }
+
+    input[type="color"] {
+      width: 3.5rem;
+      height: 2.5rem;
+      padding: .2rem;
+      border: 1px solid #839387;
+      border-radius: .4rem;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    #preview-card {
+      --accent-color: #28734f;
+      margin-top: .85rem;
+      padding: 1rem;
+      border-left: .5rem solid var(--accent-color);
+      border-radius: .4rem;
+      background: color-mix(in srgb, var(--accent-color) 15%, white);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    input[type="text"] {
+      flex: 1 1 10rem;
+      min-width: 0;
+      border: 1px solid #839387;
+      border-radius: .4rem;
+      padding: .5rem .65rem;
+    }
+
+    #list-status {
+      margin-top: .8rem;
+      color: #4c6254;
+      font-size: .9rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+      border-top: 1px solid #d6e1d7;
+      padding: .65rem 0;
+    }
+
+    li span {
+      overflow-wrap: anywhere;
+    }
+
+    .remove-button {
+      background: #fff;
+      color: #21523b;
+    }
+
+    .remove-button:hover {
+      background: #e6efe7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Angie Lugo’s Portfolio</p>
+    <h1>Portfolio Project Planner</h1>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h2>About this planner</h2>
+      <p id="planner-details" aria-live="polite">Plan projects you’d like to add to your portfolio.</p>
+      <button id="details-button" type="button">Show details</button>
+    </section>
+
+    <section>
+      <h2>Project card preview</h2>
+      <label for="accent-picker">Preview accent color</label>
+      <input id="accent-picker" type="color" value="#28734f">
+      <div id="preview-card">
+        <strong>Featured Project</strong>
+        <p>Choose an accent color for your project card.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Project ideas</h2>
+      <form id="project-form">
+        <label for="project-name">Project name</label>
+        <div class="form-row">
+          <input id="project-name" type="text" placeholder="e.g., Garden Bed Cleanup" maxlength="80" required>
+          <button type="submit">Add project</button>
+        </div>
+      </form>
+      <p id="list-status" role="status">No projects added yet.</p>
+      <ul id="project-list" aria-label="Project ideas"></ul>
+    </section>
+  </main>
+
+  <script>
+    const detailsButton = document.querySelector('#details-button');
+    const plannerDetails = document.querySelector('#planner-details');
+    const accentPicker = document.querySelector('#accent-picker');
+    const previewCard = document.querySelector('#preview-card');
+    const projectForm = document.querySelector('#project-form');
+    const projectNameInput = document.querySelector('#project-name');
+    const projectList = document.querySelector('#project-list');
+    const listStatus = document.querySelector('#list-status');
+
+    let showingDetails = false;
+
+    detailsButton.addEventListener('click', () => {
+      showingDetails = !showingDetails;
+      plannerDetails.textContent = showingDetails
+        ? 'Try a color for your featured project card, then make a list of ideas you want to work on.'
+        : 'Plan projects you’d like to add to your portfolio.';
+      detailsButton.textContent = showingDetails ? 'Hide details' : 'Show details';
+    });
+
+    accentPicker.addEventListener('input', () => {
+      previewCard.style.setProperty('--accent-color', accentPicker.value);
+    });
+
+    function updateListStatus() {
+      const projectCount = projectList.childElementCount;
+      if (projectCount === 0) {
+        listStatus.textContent = 'No projects added yet.';
+      } else if (projectCount === 1) {
+        listStatus.textContent = '1 project idea';
+      } else {
+        listStatus.textContent = projectCount + ' project ideas';
+      }
+    }
+
+    projectNameInput.addEventListener('input', () => {
+      projectNameInput.setCustomValidity('');
+    });
+
+    projectForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const projectName = projectNameInput.value.trim();
+
+      if (projectName === '') {
+        projectNameInput.setCustomValidity('Enter a project name.');
+        projectNameInput.reportValidity();
+        return;
+      }
+
+      const projectItem = document.createElement('li');
+      const projectLabel = document.createElement('span');
+      const removeButton = document.createElement('button');
+
+      projectLabel.textContent = projectName;
+      removeButton.type = 'button';
+      removeButton.className = 'remove-button';
+      removeButton.textContent = 'Remove';
+      removeButton.setAttribute('aria-label', 'Remove ' + projectName);
+
+      removeButton.addEventListener('click', () => {
+        projectItem.remove();
+        updateListStatus();
+        projectNameInput.focus();
+      });
+
+      projectItem.appendChild(projectLabel);
+      projectItem.appendChild(removeButton);
+      projectList.appendChild(projectItem);
+      updateListStatus();
+      projectForm.reset();
+      projectNameInput.focus();
+    });
+  </script>
+</body>
+</html>
