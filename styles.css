@@ -54,6 +54,54 @@ h1, h2, h3 {
   font-family: 'Lora', serif;
 }
 
+button {
+  background-color: #1b5e20;
+  color: #ffffff;
+  border: 2px solid #1b5e20;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #174082;
+  outline-offset: 3px;
+}
+
+nav a:focus-visible {
+  outline-color: #ffffff;
+}
+
+#contact-form label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #65738a;
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+}
+
+#contact-form [aria-invalid="true"] {
+  border-color: #a31b1b;
+}
+
+.form-error {
+  color: #a31b1b;
+  margin: 4px 0 0;
+}
+
+#contact-form button {
+  margin-top: 12px;
+}
+
 .page-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

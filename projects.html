@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Angie's Portfolio</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
 <header>
@@ -24,7 +25,12 @@
     <h2>Landscaping Work</h2>
 
     <h3>Garden Bed Cleanup</h3>
-    <p>Placeholder: I will add a project description and photos here.</p>
+    <button id="project-details-button" type="button" aria-controls="garden-bed-details" aria-expanded="true" hidden>
+      Hide project details
+    </button>
+    <div id="garden-bed-details">
+      <p>This project entry will document how I prepare a garden bed for the season, from clearing weeds and debris to refreshing the mulch.</p>
+    </div>
   </section>
 
   <section>
