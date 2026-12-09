@@ -8,41 +8,105 @@
   <script src="portfolio.js" defer></script>
 </head>
 <body>
-<header>
-  <h1 id="page-title">My Projects and Work</h1>
-<p class="intro">A collection of my landscaping work and learning projects.</p>
+  <header>
+    <h1 id="page-title">My Projects and Work</h1>
+    <p class="intro">
+      Hands-on landscaping experience and my progress in web development.
+    </p>
 
-  <nav aria-label="Main navigation">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html">Projects / Work</a></li>
-      <li><a href="about.html">About / Contact</a></li>
-    </ul>
-  </nav>
-</header>
-<main class="page-layout">
-  <section>
-    <h2>Landscaping Work</h2>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="projects.html" aria-current="page">Projects / Work</a>
+        </li>
+        <li><a href="about.html">About / Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <h3>Garden Bed Cleanup</h3>
-    <button id="project-details-button" type="button" aria-controls="garden-bed-details" aria-expanded="true" hidden>
-      Hide project details
-    </button>
-    <div id="garden-bed-details">
-      <p>This project entry will document how I prepare a garden bed for the season, from clearing weeds and debris to refreshing the mulch.</p>
-    </div>
-  </section>
+  <main class="page-layout">
+    <section aria-labelledby="landscaping-heading">
+      <h2 id="landscaping-heading">Landscaping Work</h2>
+      <h3>Garden Bed Cleanup and Mulch Installation</h3>
 
-  <section>
-    <h2>Web Development Projects</h2>
+      <p>
+        My husband and I run Yard Crafters LLC in Shakopee,
+        Minnesota. Along with managing office responsibilities,
+        I help on jobsites when larger projects need extra hands.
+      </p>
 
-    <h3>My First HTML Page</h3>
-    <p>Placeholder: I will describe what I learned about headings, paragraphs, lists, and images.</p>
-  </section>
-</main>
+      <button
+        id="project-details-button"
+        type="button"
+        aria-controls="garden-bed-details"
+        aria-expanded="true"
+        hidden>
+        Hide project details
+      </button>
 
-<footer>
-  <p>Created by Angie for my personal portfolio project.</p>
-</footer>
+      <div id="garden-bed-details">
+        <h4>My contribution</h4>
+        <p>
+          I have helped clean up garden beds and install mulch
+          after weed removal and planting or replanting are
+          complete. On larger projects, I also help my husband
+          with physical cleanup and hauling away debris.
+        </p>
+
+        <h4>Skills I use</h4>
+        <p>
+          This work involves teamwork, physical effort, and
+          attention to detail. My office responsibilities also
+          include scheduling, estimates, sourcing materials,
+          billing, and coordinating waste disposal.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="web-heading">
+      <h2 id="web-heading">Web Development Projects</h2>
+      <h3>Accessible Contact Form</h3>
+
+      <p>
+        For my JavaScript form-validation assignment, I worked
+        on a contact form with four labeled fields: full name,
+        email address, phone number, and message.
+      </p>
+
+      <h4>How it works</h4>
+      <p>
+        JavaScript checks for empty fields and validates email
+        and phone formats. Errors appear beside the fields and
+        clear when the user begins typing. The form displays
+        feedback without reloading the page.
+      </p>
+
+      <h4>API feature</h4>
+      <p>
+        A separate button requests my public GitHub profile
+        using fetch() and displays the result. If the request
+        fails, the page shows a helpful error message.
+      </p>
+
+      <p>
+        <a href="https://github.com/alugo-crypto/form-validation">
+          View my contact form project on GitHub
+        </a>
+      </p>
+
+      <h3>My Capstone Portfolio</h3>
+      <p>
+        This portfolio connects my landscaping and business
+        experience with my web development coursework. I am
+        practicing semantic HTML, responsive CSS, accessibility,
+        and JavaScript interactions while building its pages.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created by Angie Lugo for my personal portfolio project.</p>
+  </footer>
 </body>
 </html>
