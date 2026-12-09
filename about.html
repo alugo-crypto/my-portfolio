@@ -8,60 +8,106 @@
   <script src="portfolio.js" defer></script>
 </head>
 <body>
-<header>
-<h1 id="page-title">About Me and Contact</h1>
-<p class="intro">Learn more about my interests and how to connect with me.</p>
+  <header>
+    <h1 id="page-title">About Me and Contact</h1>
+    <p class="intro">
+      Business owner, hands-on teammate, and web development student.
+    </p>
 
-  <nav aria-label="Main navigation">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html">Projects / Work</a></li>
-      <li><a href="about.html">About / Contact</a></li>
-    </ul>
-  </nav>
-</header>
-<main class="page-layout">
-  <section>
-    <h2>About Me</h2>
-    <p>My name is Angie. I enjoy landscaping, helping people, and learning new skills.</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects / Work</a></li>
+        <li>
+          <a href="about.html" aria-current="page">About / Contact</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
 
-    <h3>My Interests and Goals</h3>
-    <p>I want to combine my creativity and attention to detail with the web development skills I am learning.</p>
-  </section>
+  <main class="page-layout">
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">Hi, I'm Angie Lugo</h2>
+      <p>
+        My husband and I run Yard Crafters LLC, a locally owned
+        landscaping company based in Shakopee, Minnesota.
+        I work both in the office and on jobsites, helping
+        support our residential and commercial projects.
+      </p>
 
-  <section>
-    <h2>Contact</h2>
-    <p>All fields are required. This demo checks your entries without sending a message.</p>
-    <noscript><p>Enable JavaScript to try the contact form.</p></noscript>
-    <form id="contact-form" novalidate hidden>
-      <label for="contact-name">Name</label>
-      <input id="contact-name" name="name" autocomplete="name" required
-        aria-describedby="contact-name-error" data-required-message="Enter your name.">
-      <p id="contact-name-error" class="form-error"></p>
+      <h3>Office and Business Responsibilities</h3>
+      <p>
+        I communicate with clients, schedule project walkthroughs,
+        prepare estimates, and coordinate project dates.
+        I handle invoicing, receipts, billing, bookkeeping,
+        and tracking business accounts and expenses.
+      </p>
+      <p>
+        I also source materials, order inventory and uniforms,
+        arrange truck rentals, coordinate proper waste disposal,
+        and handle permit and fee payments. My marketing work
+        includes managing the company website and creating flyers.
+      </p>
 
-      <label for="contact-email">Email</label>
-      <input id="contact-email" name="email" type="email" autocomplete="email" required
-        aria-describedby="contact-email-error" data-required-message="Enter your email address.">
-      <p id="contact-email-error" class="form-error"></p>
+      <h3>Hands-On Experience</h3>
+      <p>
+        On larger projects, I help my husband with physical work,
+        cleanup, and hauling away debris. I have also helped
+        clean garden beds and install mulch after weed removal
+        and planting or replanting are complete.
+      </p>
+    </section>
 
-      <label for="contact-message">Message</label>
-      <textarea id="contact-message" name="message" rows="5" required
-        aria-describedby="contact-message-error" data-required-message="Enter your message."></textarea>
-      <p id="contact-message-error" class="form-error"></p>
+    <section aria-labelledby="learning-heading">
+      <h2 id="learning-heading">Learning and Building</h2>
+      <p>
+        I am learning HTML, CSS, and JavaScript through my
+        coursework. This portfolio brings together my business
+        experience, landscaping work, and web development projects.
+      </p>
+      <p>
+        My goal is to build clear, accessible websites that
+        work well on phones and desktop computers. I want to
+        apply these skills to presenting our services and
+        communicating with customers.
+      </p>
 
-      <button type="submit">Check message</button>
-      <p id="contact-status" role="status"></p>
-    </form>
+      <h3>About Yard Crafters LLC</h3>
+      <p>
+        We provide lawn and landscape services for residential
+        and commercial properties. Our work includes yard
+        cleanups, weed removal, trimming and pruning, mulch
+        and rock beds, garden installations, seasonal
+        maintenance, and snow removal.
+      </p>
+      <p>
+        We value quality workmanship, attention to detail,
+        and personalized service for projects big and small.
+      </p>
 
-    <h3>GitHub Profile</h3>
-    <p><a href="https://github.com/alugo-crypto">Visit my GitHub profile</a>.</p>
-    <button id="github-profile-button" type="button" hidden>Load GitHub profile stats</button>
-    <p id="github-profile-status" role="status"></p>
-  </section>
-</main>
+      <h3>Business Contact</h3>
+      <p>Yard Crafters LLC — Shakopee, Minnesota</p>
+      <ul>
+        <li>
+          Email:
+          <a href="mailto:cleanup@yard-crafters.com">
+            cleanup@yard-crafters.com
+          </a>
+        </li>
+        <li>
+          Phone:
+          <a href="tel:+19526870728">(952) 687-0728</a>
+        </li>
+      </ul>
 
-<footer>
-  <p>Created by Angie for my personal portfolio project.</p>
-</footer>
+      <p>
+        <a href="projects.html">Explore my projects and work</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created by Angie Lugo for my personal portfolio project.</p>
+  </footer>
 </body>
 </html>
