@@ -21,3 +21,11 @@ I checked Home, Projects / Work, and About / Contact in Chrome DevTools at 320 p
 - I added visible labels to the contact form and linked each field to its error message so assistive technology can identify the feedback.
 - I tested the Projects details button with the keyboard and confirmed it can show and hide the details.
 - I tested the contact form with empty and completed fields. It showed an error for each empty required field and confirmed when my completed entries passed validation.
+
+- I gave the contact form fields a visible border and kept each error message next to its field. Error messages use text as well as a border color.
+
+## File organization
+
+- The three portfolio HTML pages are at the root so their GitHub Pages URLs are easy to find.
+- `css/styles.css` contains shared styling and responsive breakpoints at 760 px and 420 px.
+- `js/portfolio.js` handles project details and contact form validation.

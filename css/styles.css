@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap');/* Shared colors and sizing */
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+/* Shared colors and sizing */
 :root {
   color-scheme: light;
   --green: #183f2d;
@@ -17,7 +19,7 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--text);
-  font-family:"Source Sans 3", Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -34,7 +36,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family:"Lora", Georgia, "Times New Roman", serif;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
   line-height: 1.25;
 }
 
@@ -254,4 +256,43 @@ footer p {
     display: block;
     text-align: center;
   }
+}
+
+/* Contact form */
+#contact-form label {
+  display: block;
+  font-weight: 600;
+}
+
+#contact-form input,
+#contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #4c5c50;
+  border-radius: 0.25rem;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+}
+
+#contact-form textarea {
+  resize: vertical;
+}
+
+#contact-form > div {
+  margin-bottom: 1rem;
+}
+
+#contact-form [aria-invalid="true"] {
+  border-color: #9b2424;
+}
+
+#contact-form [id$="-error"] {
+  margin: 0.25rem 0 0;
+  color: #9b2424;
+}
+
+#contact-form p:empty {
+  margin: 0;
 }
