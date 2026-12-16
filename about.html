@@ -104,6 +104,39 @@
         <a href="projects.html">Explore my projects and work</a>
       </p>
     </section>
+  <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Form</h2>
+      <p>This demo checks your entries. For inquiries, use the business email above.</p>
+
+      <form id="contact-form" novalidate hidden>
+        <div>
+          <label for="contact-name">Name (required)</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name"
+            required aria-describedby="contact-name-error"
+            data-required-message="Enter your name.">
+          <p id="contact-name-error"></p>
+        </div>
+
+        <div>
+          <label for="contact-email">Email (required)</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email"
+            required aria-describedby="contact-email-error"
+            data-required-message="Enter your email address.">
+          <p id="contact-email-error"></p>
+        </div>
+
+        <div>
+          <label for="contact-message">Message (required)</label>
+          <textarea id="contact-message" name="message" rows="5"
+            required aria-describedby="contact-message-error"
+            data-required-message="Enter a message."></textarea>
+          <p id="contact-message-error"></p>
+        </div>
+
+        <button type="submit">Check message</button>
+        <p id="contact-status" role="status"></p>
+      </form>
+    </section>
   </main>
 
   <footer>
